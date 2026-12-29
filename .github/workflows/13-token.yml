@@ -1,0 +1,10 @@
+name: 13 Token permissions
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: echo 'Repository read access is sufficient for checkout'
