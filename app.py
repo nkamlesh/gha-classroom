@@ -3,7 +3,7 @@ app = Flask(__name__)
 
 @app.get("/")
 def index():
-    return "<h1>GitHub Actions Classroom</h1><p>Version 1</p>"
+    return "<h1>GitHub Actions Classroom</h1><p>Version 2</p>"
 
 @app.get("/health")
 def health():
