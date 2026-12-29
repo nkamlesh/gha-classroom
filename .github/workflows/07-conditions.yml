@@ -1,0 +1,13 @@
+name: 07 Conditions
+on: [push, workflow_dispatch]
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Always starts'
+      - if: github.ref == 'refs/heads/main'
+        run: echo 'This is main'
+      - if: github.ref != 'refs/heads/main'
+        run: echo 'This is another branch'
+      - if: success()
+        run: echo 'Earlier steps succeeded'

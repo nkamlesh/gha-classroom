@@ -1,0 +1,11 @@
+name: 05 Hosted runner
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Runner OS: $RUNNER_OS"
+          python3 --version
+          pwd
+          ls -la
