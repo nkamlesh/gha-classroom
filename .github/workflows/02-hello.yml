@@ -1,0 +1,10 @@
+name: 02 Hello workflow
+on: workflow_dispatch
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet the class
+        run: echo 'Hello from GitHub Actions'
+      - name: Show runner OS
+        run: uname -a
