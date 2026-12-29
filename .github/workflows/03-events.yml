@@ -1,0 +1,16 @@
+name: 03 Events
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+  release:
+    types: [published]
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Event=${{ github.event_name }} Branch=${{ github.ref }}"
