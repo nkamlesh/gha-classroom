@@ -1,0 +1,17 @@
+name: 04 Jobs and dependencies
+on: workflow_dispatch
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Lint is independent'
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Test step 1'
+      - run: echo 'Test step 2'
+  package:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Both prerequisite jobs passed'
