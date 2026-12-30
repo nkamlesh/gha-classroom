@@ -1,0 +1,10 @@
+name: 19 Debugging
+on: workflow_dispatch
+jobs:
+  fail:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Starting diagnostic example'
+      - run: python -c "assert 2 + 2 == 5, 'Deliberate classroom failure'"
+      - if: failure()
+        run: echo 'The earlier step failed; inspect its log'
