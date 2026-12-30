@@ -1,0 +1,17 @@
+name: 15 Job outputs
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - id: version
+        run: echo 'value=1.2.3' >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: echo "Deploying version $VERSION"

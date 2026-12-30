@@ -1,0 +1,15 @@
+name: Classroom greeting
+description: Two reusable shell steps
+inputs:
+  person:
+    description: Who to greet
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo 'Composite action started'
+    - shell: bash
+      env:
+        PERSON: ${{ inputs.person }}
+      run: echo "Hello $PERSON"

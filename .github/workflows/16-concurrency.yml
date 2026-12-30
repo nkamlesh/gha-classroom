@@ -1,0 +1,13 @@
+name: 16 Deployment queue
+on: workflow_dispatch
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: classroom-production
+      cancel-in-progress: false
+    steps:
+      - run: echo 'Simulated deployment starting'
+      - run: sleep 45
+      - run: echo 'Simulated deployment complete'

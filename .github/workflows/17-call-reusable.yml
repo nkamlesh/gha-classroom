@@ -1,0 +1,7 @@
+name: 17 Call reusable workflow
+on: workflow_dispatch
+jobs:
+  tests:
+    uses: ./.github/workflows/reusable-tests.yml
+    permissions:
+      contents: read
